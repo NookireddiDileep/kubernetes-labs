@@ -47,6 +47,7 @@ Concept notes on upstream Kubernetes, from plain language to senior/architect de
 | [R01 Networking end to end](reference/R01-networking-end-to-end.md) | Pods and CNI, Services, kube-proxy modes and the packet walk, CoreDNS and `ndots`, Ingress → Gateway API, NetworkPolicy, troubleshooting, 10 L4 questions |
 | [Pod failure states decoder](https://github.com/NookireddiDileep/openshift-lab-records/blob/main/reference/pod-failure-states-decoder.md) (openshift-lab-records) | Every pod failure state; [upstream translation](01-kubernetes-foundation/labs/lab-13-production-troubleshooting/README.md#upstream-kubernetes-translation-of-the-pod-failure-states-decoder) in Lab 13 |
 | [OpenShift career ladder](https://github.com/NookireddiDileep/openshift-lab-records/blob/main/reference/openshift-career-ladder.md) (openshift-lab-records) | Roles and skills from L1 to architect; where CKA, CKAD and CKS fit alongside the OpenShift path |
+| [R13 Container images and OCI, from scratch](reference/R13-container-images-and-oci.md) | What an image really is (index, manifest, config, layers, digests, whiteouts), OCI specs, registry API, how Kubernetes pulls, pull failures, hand-built image lab, 7 L4 questions |
 | [Reading list: 25 Kubernetes concepts](reference/reading-list-25-concepts.md) | 25 external blogs (one per concept), each mapped to the note or lab here to practise it |
 
 ## Certifications and these labs
