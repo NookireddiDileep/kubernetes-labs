@@ -36,7 +36,7 @@ Going on to OpenShift? Its companion deep dive is [OpenShift architecture](https
 | 03 | Helm package management | Charts, values, templating, releases and rollbacks | ⏳ Planned |
 | 04 | Cluster internals & CKA track | kubeadm multi-node cluster, control plane, etcd backup/restore, upgrades | ⏳ Planned |
 | 05 | Networking deep dive | CNI, Services/kube-proxy, DNS, NetworkPolicies, Ingress/Gateway API | ⏳ Planned |
-| 06 | [Container internals](06-container-internals/README.md) | What a container is on Linux: namespaces, cgroups v2 and OOM, overlayfs, veth/bridge networking, runtimes (runc, conmon, CRI-O), capabilities/seccomp/SELinux; built by hand, then broken | 🟡 In progress: lab 01 ✅ (foundation track, readable before module 01) |
+| 06 | [Container internals](06-container-internals/README.md) | What a container is on Linux: namespaces, cgroups v2 and OOM, overlayfs, veth/bridge networking, runtimes (runc, conmon, CRI-O), capabilities/seccomp/SELinux; built by hand, then broken | 🟡 In progress: labs 01–02 ✅ (foundation track, readable before module 01) |
 
 ## Reference library
 

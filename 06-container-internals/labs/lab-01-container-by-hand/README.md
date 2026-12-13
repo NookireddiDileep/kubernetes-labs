@@ -195,7 +195,12 @@ The same way as my `nsenter` step: the runtime finds the container's main proces
 - **`exec` = `nsenter`**: enter an existing process's namespaces.
 - **Practical tip:** type interactive commands one at a time. Pasted lines after `unshare` were lost while the new shell started.
 
-**My answer in my own words:** *(to add: why the hostname changed inside but not on the host)*
+### Test yourself (answer from memory, then check against the RCA)
+
+1. Why did the hostname change inside the room but not on the host?
+2. Why is the same process PID 1 inside and PID 18975 outside?
+3. Why does `unshare --pid` need `--fork`?
+4. Which namespaces did this room *not* get, and what does that mean for it?
 
 ### 60-second interview answer: "What is a container, really?"
 

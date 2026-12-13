@@ -6,7 +6,7 @@ This module takes containers apart one piece at a time, builds each piece by han
 
 | | |
 |---|---|
-| **Status** | 🟡 In progress · lab 01 ✅ · lab 02 next |
+| **Status** | 🟡 In progress · labs 01–02 ✅ · lab 03 next |
 | **You need** | A Linux machine where you can be root (see [Lab environment](#lab-environment)) |
 | **Level** | Beginner → expert: from "what is a container?" to "I can explain and fix every layer under a Kubernetes pod" |
 
@@ -60,7 +60,7 @@ Each lab answers one question, in this order. Each one builds on the one before.
 | # | Lab | The question it answers, in plain words | Main commands | Status |
 |---|---|---|---|---|
 | 01 | [A container by hand](labs/lab-01-container-by-hand/README.md) | Can I make a "container" myself, without Docker or Podman? | `unshare`, `nsenter`, `lsns` | ✅ |
-| 02 | Memory limits and the OOM killer | Who kills a container that uses too much memory, and why is the exit code 137? | files under `/sys/fs/cgroup`, `dmesg` | ⏳ |
+| 02 | [Memory limits and the OOM killer](labs/lab-02-cgroups-oom-killer/README.md) | Who kills a container that uses too much memory, and why is the exit code 137? | files under `/sys/fs/cgroup`, `dmesg` | ✅ |
 | 03 | The container's files | Where does a file I create inside a container actually live on the server, and where does it go when the container is deleted? | `mount`, `podman inspect` | ⏳ |
 | 04 | Container networking from scratch | How does a container get its own IP address, and why can't two containers talk? | `ip netns`, `ip link`, `tcpdump` | ⏳ |
 | 05 | Who does what: the runtimes | What exactly do Podman, conmon, runc, CRI-O and Kubernetes each do? | `ps -ef --forest`, `crictl` | ⏳ |
