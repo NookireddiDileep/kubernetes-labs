@@ -6,7 +6,7 @@ This module takes containers apart one piece at a time, builds each piece by han
 
 | | |
 |---|---|
-| **Status** | 🟡 Planned · lab 01 next |
+| **Status** | 🟡 In progress · lab 01 ✅ · lab 02 next |
 | **You need** | A Linux machine where you can be root (see [Lab environment](#lab-environment)) |
 | **Level** | Beginner → expert: from "what is a container?" to "I can explain and fix every layer under a Kubernetes pod" |
 
@@ -59,7 +59,7 @@ Each lab answers one question, in this order. Each one builds on the one before.
 
 | # | Lab | The question it answers, in plain words | Main commands | Status |
 |---|---|---|---|---|
-| 01 | A container by hand | Can I make a "container" myself, without Docker or Podman? | `unshare`, `nsenter`, `lsns` | ⏳ |
+| 01 | [A container by hand](labs/lab-01-container-by-hand/README.md) | Can I make a "container" myself, without Docker or Podman? | `unshare`, `nsenter`, `lsns` | ✅ |
 | 02 | Memory limits and the OOM killer | Who kills a container that uses too much memory, and why is the exit code 137? | files under `/sys/fs/cgroup`, `dmesg` | ⏳ |
 | 03 | The container's files | Where does a file I create inside a container actually live on the server, and where does it go when the container is deleted? | `mount`, `podman inspect` | ⏳ |
 | 04 | Container networking from scratch | How does a container get its own IP address, and why can't two containers talk? | `ip netns`, `ip link`, `tcpdump` | ⏳ |
@@ -96,7 +96,7 @@ Any Linux machine where you can become root works. Two easy options:
 
 | Option | Good for | How |
 |---|---|---|
-| **Free browser playground** | Lab 01, a quick start with no setup | [Killercoda Ubuntu playground](https://killercoda.com/playgrounds): a root terminal in your browser for about an hour |
+| **Free browser playground** | Lab 01, a quick start with no setup | [Killercoda Ubuntu playground](https://killercoda.com/playgrounds/scenario/ubuntu): a root terminal in your browser for about an hour |
 | **Rocky Linux 9 VM** (free, built to match Red Hat Enterprise Linux 9) | All labs, especially 05 and 06, where SELinux and Podman behave as they do on OpenShift servers | A small cloud VM, e.g. on Google Cloud (commands below) |
 
 ```bash
