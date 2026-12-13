@@ -6,7 +6,7 @@ This module takes containers apart one piece at a time, builds each piece by han
 
 | | |
 |---|---|
-| **Status** | 🟡 In progress · labs 01–03 ✅ · lab 04 next |
+| **Status** | 🟡 In progress · labs 01–04 ✅ · lab 05 next |
 | **You need** | A Linux machine where you can be root (see [Lab environment](#lab-environment)) |
 | **Level** | Beginner → expert: from "what is a container?" to "I can explain and fix every layer under a Kubernetes pod" |
 
@@ -62,7 +62,7 @@ Each lab answers one question, in this order. Each one builds on the one before.
 | 01 | [A container by hand](labs/lab-01-container-by-hand/README.md) | Can I make a "container" myself, without Docker or Podman? | `unshare`, `nsenter`, `lsns` | ✅ |
 | 02 | [Memory limits and the OOM killer](labs/lab-02-cgroups-oom-killer/README.md) | Who kills a container that uses too much memory, and why is the exit code 137? | files under `/sys/fs/cgroup`, `dmesg` | ✅ |
 | 03 | [The container's files](labs/lab-03-overlayfs-container-files/README.md) | Where does a file I create inside a container actually live on the server, and where does it go when the container is deleted? | `mount -t overlay`, `ls -l` | ✅ |
-| 04 | Container networking from scratch | How does a container get its own IP address, and why can't two containers talk? | `ip netns`, `ip link`, `tcpdump` | ⏳ |
+| 04 | [Container networking from scratch](labs/lab-04-container-networking/README.md) | How does a container get its own IP address, and why can't two containers talk? | `ip netns`, `ip link`, `bridge`, `iptables` | ✅ |
 | 05 | Who does what: the runtimes | What exactly do Podman, conmon, runc, CRI-O and Kubernetes each do? | `ps -ef --forest`, `crictl` | ⏳ |
 | 06 | Container security | Why can't "root" inside a container do everything root on the host can? | `capsh`, `ps -Z`, `ls -Z` | ⏳ |
 
