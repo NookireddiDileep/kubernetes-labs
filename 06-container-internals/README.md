@@ -150,6 +150,7 @@ gcloud compute instances stop container-lab --zone=asia-south1-a
 | 05 | [R13 §6 How Kubernetes pulls and runs an image](../reference/R13-container-images-and-oci.md) |
 | 02, 05 | [Pod failure states decoder](https://github.com/NookireddiDileep/openshift-lab-records/blob/main/reference/pod-failure-states-decoder.md) (openshift-lab-records) |
 | 06 | OpenShift security (SCCs) builds on these features: [openshift-lab-records](https://github.com/NookireddiDileep/openshift-lab-records) |
+| All | Theory behind every lab (processes, memory/OOM, cgroups and namespaces, networking), in interview depth | [Linux internals notes](https://github.com/NookireddiDileep/project-arohan-ai/tree/main/engineering/linux-internals) (project-arohan-ai) |
 
 ## Questions I should be able to answer after this module
 
