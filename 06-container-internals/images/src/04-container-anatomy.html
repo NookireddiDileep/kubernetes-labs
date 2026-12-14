@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1600px;background:#ffffff;font-family:Inter,sans-serif;color:#1a2433;padding:46px 54px}
+h1{font-size:38px;font-weight:700;color:#0f1b2d}
+h1 span{color:#0f7a63}
+.sub{font-size:24px;color:#3d4a5c;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr 1fr 300px;grid-template-rows:auto auto auto;gap:22px;margin-top:30px}
+.card{border-radius:18px;padding:22px 24px;border:2px solid}
+.tag{display:inline-block;font-size:18px;font-weight:700;padding:4px 12px;border-radius:8px;margin-bottom:10px;color:#fff}
+.t{font-size:28px;font-weight:700;color:#0f1b2d}
+.q{font-size:19px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.d{font-size:21px;color:#26344a;margin-top:12px;line-height:1.45}
+.m{font-family:"DejaVu Sans Mono",monospace;font-size:18px;color:#0f1b2d;background:rgba(255,255,255,.75);padding:1px 4px;border-radius:4px}
+.walls{grid-column:1;grid-row:1;background:#e8f1fc;border-color:#2f6fbf}.walls .tag{background:#2f6fbf}.walls .q{color:#1f5aa6}
+.meter{grid-column:3;grid-row:1;background:#fdf1df;border-color:#c27a12}.meter .tag{background:#b36d0c}.meter .q{color:#9a5c08}
+.files{grid-column:1;grid-row:2;background:#f0edfd;border-color:#6a55d8}.files .tag{background:#6a55d8}.files .q{color:#5541c4}
+.net{grid-column:3;grid-row:2;background:#e4f6f0;border-color:#14907a}.net .tag{background:#14907a}.net .q{color:#0d7663}
+.core{grid-column:2;grid-row:1/3;background:#f6faf9;border:3px dashed #0f7a63;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.core .big{font-size:34px;font-weight:700;line-height:1.25;color:#0f1b2d}
+.core .proc{margin-top:24px;background:#ffffff;border:2.5px solid #0f7a63;border-radius:16px;padding:18px 26px}
+.core .proc .n{font-size:30px;font-weight:700;color:#0f1b2d}
+.core .proc .p{font-size:20px;color:#26344a;margin-top:8px;font-family:"DejaVu Sans Mono",monospace}
+.core .eq{font-size:21px;color:#26344a;margin-top:24px;line-height:1.5}
+.core .eq b{color:#0f7a63}
+.chain{grid-column:4;grid-row:1/4;background:#eef1f8;border-color:#4a5d94;display:flex;flex-direction:column}
+.chain .tag{background:#4a5d94;align-self:flex-start}.chain .q{color:#3b4c80}
+.step{background:#ffffff;border:1.5px solid #c5cde3;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:20px;line-height:1.35;color:#0f1b2d}
+.step b{font-size:21px}
+.step small{display:block;color:#3d4a5c;font-size:17px;margin-top:3px}
+.arrow{text-align:center;color:#4a5d94;font-size:24px;margin-top:6px;line-height:1;font-weight:700}
+.stay{border:2.5px solid #0f7a63}
+.leave{border:2.5px dashed #7d8aa8}
+.sec{grid-column:1/4;grid-row:3;background:#fceaf0;border-color:#b8335f;display:flex;align-items:center;gap:26px}
+.sec .tag{background:#b8335f;margin:0}.sec .q{color:#9c2550}
+.locks{display:flex;gap:12px;flex-wrap:wrap;flex:1}
+.lock i{font-style:normal;color:#5e6b80}.lock{background:#ffffff;border:1.5px solid #e3a3b9;border-radius:10px;padding:8px 14px;font-size:19px;color:#0f1b2d}
+.kernel{margin-top:22px;background:#0f7a63;border-radius:16px;padding:16px 26px;display:flex;justify-content:space-between;align-items:center}
+.kernel .k{font-size:28px;font-weight:700;color:#fff}
+.kernel .s{font-size:21px;color:#e6fbf4}
+</style></head><body>
+<h1>The summary: <span>one Linux process</span> + six things the kernel puts around it</h1>
+<div class="sub">Plain words first, technical name second. Each coloured box is one lab in this module.</div>
+<div class="grid">
+ <div class="card walls"><div class="tag">Lab 01</div><div class="t">Walls <span style="font-weight:500;color:#4a5568;font-size:22px">(namespaces)</span></div><div class="q">What it can see</div>
+  <div class="d">The container sees only its <b>own</b> programs, its own name, its own files and its own network. Nothing of the host or other containers.</div></div>
+ <div class="core"><div class="big">The container</div>
+  <div class="proc"><div class="n">nginx</div><div class="p">PID 1 inside · PID 7021 on host</div></div>
+  <div class="eq">Just a normal program.<br>No kernel of its own: <b>not a VM</b>.<br>It thinks it is number 1;<br>the host sees it as 7021.</div></div>
+ <div class="card meter"><div class="tag">Lab 02</div><div class="t">Meter <span style="font-weight:500;color:#4a5568;font-size:22px">(cgroups)</span></div><div class="q">What it can use</div>
+  <div class="d">Limits how much <b>CPU and memory</b> it may use. Uses too much memory → the kernel stops it → <b>exit 137</b> (<span class="m">OOMKilled</span>).</div></div>
+ <div class="card chain"><div class="tag">Lab 05</div><div class="t">Who builds it</div><div class="q">The runtime (manager)</div>
+  <div class="step"><b>kubelet / docker</b><small>"please run this image"</small></div><div class="arrow">↓</div>
+  <div class="step"><b>CRI-O / containerd</b><small>downloads the image, manages containers</small></div><div class="arrow">↓</div>
+  <div class="step stay"><b>conmon / shim</b><small>caretaker: stays with the container, keeps its logs and exit code</small></div><div class="arrow">↓</div>
+  <div class="step leave"><b>runc</b><small>builder: creates walls, meter, files, starts the app, then leaves</small></div></div>
+ <div class="card files"><div class="tag">Lab 03</div><div class="t">Files <span style="font-weight:500;color:#4a5568;font-size:22px">(image + overlayfs)</span></div><div class="q">What it runs from</div>
+  <div class="d">Starts from the <b>image</b> (read-only, shared by many containers) plus one <b>writable layer of its own</b>. Delete the container → its changes are gone. Keep data on a <b>volume</b>.</div></div>
+ <div class="card net"><div class="tag">Lab 04</div><div class="t">Network <span style="font-weight:500;color:#4a5568;font-size:22px">(veth + bridge)</span></div><div class="q">How it talks</div>
+  <div class="d">Its own <b>IP address</b>, connected by a <b>virtual cable</b> to a <b>virtual switch</b> on the host. The host shares its internet connection with it (NAT).</div></div>
+ <div class="card sec"><div><div class="tag">Lab 06</div><div class="t" style="margin-top:10px">Security locks</div><div class="q">What it can do</div></div>
+  <div class="locks"><div class="lock">Root's powers cut down <i>(capabilities: 14 of 41)</i></div><div class="lock">Dangerous kernel requests blocked <i>(seccomp)</i></div><div class="lock">Label rules <i>(SELinux / AppArmor)</i></div><div class="lock">Can't gain more power <i>(no_new_privs)</i></div><div class="lock">Root inside = nobody outside <i>(user namespace)</i></div><div class="lock">⚠ <i>--privileged</i> removes every lock</div></div></div>
+</div>
+<div class="kernel"><div class="k">One shared Linux kernel</div><div class="s">Every container on the server uses it. Everything above is a kernel feature, not magic.</div></div>
+</body></html>

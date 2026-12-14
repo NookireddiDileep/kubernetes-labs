@@ -6,9 +6,31 @@ This module takes containers apart one piece at a time, builds each piece by han
 
 | | |
 |---|---|
-| **Status** | ✅ Complete · all 6 labs done |
+| **Status** | ✅ Complete · 7 labs + a 4-picture beginner path |
 | **You need** | A Linux machine where you can be root (see [Lab environment](#lab-environment)) |
 | **Level** | Beginner → expert: from "what is a container?" to "I can explain and fix every layer under a Kubernetes pod" |
+
+---
+
+## Picture path: start here if you're new
+
+Four pictures, one idea each. Look at them in order before the labs; each takes a minute.
+
+**1. Container vs virtual machine: the one difference that matters**
+
+![Container vs virtual machine: VMs each carry their own kernel; containers are apps plus files sharing the host's one Linux kernel](images/01-container-vs-vm.png)
+
+**2. The apartment building: a container in everyday words**
+
+![The apartment building analogy: the building is the Linux kernel, each flat is a container; walls (namespaces), electricity meter (cgroups), furniture (image and overlayfs), front door and phone line (network), building rules (security), building manager (runtime)](images/02-apartment-building.png)
+
+**3. A container's life story: from recipe to rubbish bin**
+
+![A container's life: image in a registry, pull, create, running with ports and logs; then stopped, crashed or OOM-killed; deleted with its changes, while volumes keep data](images/03-life-story.png)
+
+**4. The summary: one process + six things the kernel puts around it** (come back to this after the labs)
+
+![Summary: the container is one normal program; around it walls, meter, files, network, security locks and the runtime that builds it, all on one shared kernel](images/04-container-anatomy.png)
 
 ---
 
@@ -65,6 +87,7 @@ Each lab answers one question, in this order. Each one builds on the one before.
 | 04 | [Container networking from scratch](labs/lab-04-container-networking/README.md) | How does a container get its own IP address, and why can't two containers talk? | `ip netns`, `ip link`, `bridge`, `iptables` | ✅ |
 | 05 | [Who does what: the runtimes](labs/lab-05-runtime-chain/README.md) | What exactly do Podman, conmon, runc, CRI-O and Kubernetes each do? | `docker`, `ps -ef --forest`, `lsns`, `nsenter` | ✅ |
 | 06 | [Container security](labs/lab-06-container-security/README.md) | Why can't "root" inside a container do everything root on the host can? | `capsh`, `docker --cap-add/--privileged`, `unshare --user` | ✅ |
+| 07 | [Ports, logs, volumes and signals](labs/lab-07-ports-logs-volumes-signals/README.md) | How does a browser reach the app inside, where does its output go, how does data survive, and why does `stop` sometimes take 10 seconds? | `docker run -p / -v / --init`, `docker logs`, `time docker stop` | ✅ |
 
 **A lab counts as done when I can:**
 1. Draw its part of the apartment picture from memory

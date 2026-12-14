@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.flow{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr 50px 1.25fr;align-items:stretch;margin-top:34px}
+.step{background:var(--bg);border:2px solid var(--c);border-radius:16px;padding:18px}
+.step .h{display:flex;align-items:center;gap:12px}
+.step .badge{background:var(--c)}
+.step .t{font-size:26px;font-weight:700;color:#0f1b2d}
+.step .d{font-size:19px;color:#26344a;margin-top:10px;line-height:1.45}
+.arr{display:flex;align-items:center;justify-content:center;font-size:40px;color:#7d8aa8;font-weight:700}
+.down{display:grid;grid-template-columns:1fr 50px 1.25fr;margin-top:10px}
+.downarr{grid-column:3;text-align:center;font-size:40px;color:#7d8aa8;font-weight:700;line-height:1}
+.ends{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.end{background:var(--bg);border:2px solid var(--c);border-radius:16px;padding:16px}
+.end .t{font-size:23px;font-weight:700;color:#0f1b2d}
+.end .d{font-size:18px;color:#26344a;margin-top:6px;line-height:1.45}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.inner{background:#fff;border:1.5px solid #d5dbe5;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:17px;color:#0f1b2d}
+.inner b{color:var(--c)}
+</style></head><body>
+<h1>A container's life story: <span>from recipe to rubbish bin</span></h1>
+<div class="sub">The same steps happen whether you type <span class="mono">podman run</span> or Kubernetes starts a pod.</div>
+<div class="flow">
+ <div class="step c-purple"><div class="h"><span class="badge">1</span><span class="t">The image</span></div><div class="d">A <b>recipe</b>: the app plus every file it needs, packed in read-only layers. Stored in a <b>registry</b> such as Quay.io or Docker Hub.</div><div class="tech">Lab 03 · R13</div></div>
+ <div class="arr">→</div>
+ <div class="step c-gray"><div class="h"><span class="badge">2</span><span class="t">Pull</span></div><div class="d">The server <b>downloads</b> the layers it doesn't already have. Layers are shared, so a second container from the same image downloads nothing.</div></div>
+ <div class="arr">→</div>
+ <div class="step c-slate"><div class="h"><span class="badge">3</span><span class="t">Create</span></div><div class="d">The runtime builds the flat: <b>walls</b>, <b>meter</b>, <b>files</b> (image + an empty writable layer), <b>network</b> and <b>security locks</b>.</div><div class="tech">Labs 01, 02, 04, 05, 06</div></div>
+ <div class="arr">→</div>
+ <div class="step c-green"><div class="h"><span class="badge">4</span><span class="t">Running</span></div><div class="d">The app starts as <b>PID 1</b> inside.</div>
+  <div class="inner"><b>Ports:</b> <span class="mono">-p 8080:80</span> lets a browser on the server's port 8080 reach the app's port 80</div>
+  <div class="inner"><b>Logs:</b> whatever the app prints is saved; read it with <span class="mono">podman logs</span> / <span class="mono">oc logs</span></div></div>
+</div>
+<div class="down"><div class="downarr">↓</div></div>
+<div class="ends">
+ <div class="end c-gray"><div class="t">5a · Stopped politely</div><div class="d">The runtime sends <b>SIGTERM</b> ("please finish"). If the app hasn't stopped after a grace period (10 s in Podman, 30 s in Kubernetes), it sends <b>SIGKILL</b>.</div></div>
+ <div class="end c-rose"><div class="t">5b · Crashed</div><div class="d">The app exits by itself with an error, e.g. <b>exit 1</b>. Kubernetes shows <span class="mono">CrashLoopBackOff</span> if it keeps happening.</div></div>
+ <div class="end c-amber"><div class="t">5c · Killed for memory</div><div class="d">It went over its meter. The kernel kills it: <b>exit 137</b> (128 + 9). Kubernetes shows <span class="mono">OOMKilled</span>.</div><div class="tech">Lab 02</div></div>
+</div>
+<div class="bottom">
+ <div class="end c-purple"><div class="t">6 · Deleted: its own changes are gone</div><div class="d">The writable layer is thrown away. In Kubernetes, even a crash-restart creates a <b>new</b> container with a fresh, empty layer.</div><div class="tech">Lab 03</div></div>
+ <div class="end c-green"><div class="t">💾 Volumes: data that survives</div><div class="d">Data written to a <b>volume</b> lives outside the container, so it outlives restarts and deletion. Databases and anything precious go here.</div></div>
+</div>
+<div class="foot"><b>Remember:</b> the image never changes · the container is temporary · only volumes keep data.</div>
+</body></html>

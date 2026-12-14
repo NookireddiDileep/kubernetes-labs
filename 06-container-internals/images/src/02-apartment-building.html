@@ -1,0 +1,59 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.wrap{display:grid;grid-template-columns:370px 1fr 370px;gap:28px;margin-top:30px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--bg);border:2px solid var(--c);border-radius:16px;padding:16px 18px;display:flex;gap:14px;flex:1}
+.card .badge{background:var(--c)}
+.card .t{font-size:25px;font-weight:700;color:#0f1b2d}
+.card .d{font-size:18.5px;color:#26344a;margin-top:4px;line-height:1.4}
+.bld{display:flex;flex-direction:column;align-items:center}
+.roof{width:0;height:0;border-left:310px solid transparent;border-right:310px solid transparent;border-bottom:60px solid #0f7a63}
+.roofl{width:620px;background:#0f7a63;color:#fff;font-weight:700;font-size:21px;text-align:center;padding:6px 0 10px}
+.body{width:620px;border:3px solid #0f7a63;border-top:none;background:#f6faf9;padding:22px 20px 16px;border-radius:0 0 12px 12px}
+.sign{background:#fceaf0;border:2px solid #b8335f;color:#7a1c3d;border-radius:10px;padding:8px 12px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px;justify-content:center}
+.sign .badge{background:#b8335f;width:32px;height:32px;flex:0 0 32px;font-size:17px}
+.flats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
+.flat{border:4px dashed #2f6fbf;border-radius:10px;background:#fff;padding:12px 10px;text-align:center;position:relative;min-height:230px}
+.flat .who{font-size:22px;font-weight:700;color:#0f1b2d}
+.flat .pid{font-size:15px;color:#4a5568;margin-top:2px}
+.fur{margin-top:10px;background:#f0edfd;border:1.5px solid #6a55d8;border-radius:8px;padding:6px;font-size:15px;color:#3d2f8a}
+.met{margin-top:8px;background:#fdf1df;border:1.5px solid #b36d0c;border-radius:8px;padding:6px;font-size:15px;color:#6b3d06}
+.door{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:56px;height:34px;background:#14907a;border-radius:8px 8px 0 0}
+.street{margin-top:0;height:16px;background:#14907a;border-radius:0 0 6px 6px;opacity:.9}
+.streetl{font-size:16px;color:#0d6b5b;text-align:center;margin-top:6px;font-weight:600}
+.office{margin-top:14px;background:#eef1f8;border:2px solid #4a5d94;border-radius:10px;padding:10px;font-size:18px;font-weight:600;color:#2c3a66;display:flex;align-items:center;gap:10px;justify-content:center}
+.office .badge{background:#4a5d94;width:32px;height:32px;flex:0 0 32px;font-size:17px}
+.mini{display:inline-flex;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;align-items:center;justify-content:center;vertical-align:middle;margin-right:4px}
+.ground{width:660px;height:20px;background:#5e6b80;border-radius:6px;margin-top:6px}
+.groundl{font-size:18px;color:#26344a;font-weight:600;margin-top:6px}
+</style></head><body>
+<h1>The apartment building: <span>a container in everyday words</span></h1>
+<div class="sub">The building is the Linux kernel. Each flat is a container. Six things make a flat private and safe: one per lab in this module.</div>
+<div class="wrap">
+ <div class="col">
+  <div class="card c-blue"><div class="badge">1</div><div><div class="t">Walls</div><div class="d">Each flat sees only its own rooms: its own process list, name, files and network.</div><div class="tech">namespaces · Lab 01</div></div></div>
+  <div class="card c-amber"><div class="badge">2</div><div><div class="t">Electricity meter</div><div class="d">Each flat may use only so much CPU and memory. Go over the memory limit and the power is cut.</div><div class="tech">cgroups · exit 137 · Lab 02</div></div></div>
+  <div class="card c-purple"><div class="badge">3</div><div><div class="t">Furniture</div><div class="d">The flat comes furnished from a catalogue (the image). You can add your own things, but they leave with you.</div><div class="tech">image + overlayfs · Lab 03</div></div></div>
+ </div>
+ <div class="bld">
+  <div class="roof"></div><div class="roofl">The building = one shared Linux kernel</div>
+  <div class="body">
+   <div class="sign"><span class="badge">5</span>Building rules: what tenants may and may not do</div>
+   <div class="flats">
+    <div class="flat"><div class="who">Web app</div><div class="pid">flat 1</div><div class="fur"><span class="mini" style="background:#6a55d8">3</span>furniture</div><div class="met"><span class="mini" style="background:#b36d0c">2</span>meter: 512 MB</div><div class="door"></div></div>
+    <div class="flat"><div class="who">Database</div><div class="pid">flat 2</div><div class="fur"><span class="mini" style="background:#6a55d8">3</span>furniture</div><div class="met"><span class="mini" style="background:#b36d0c">2</span>meter: 2 GB</div><div class="door"></div></div>
+    <div class="flat"><div class="who">Cache</div><div class="pid">flat 3</div><div class="fur"><span class="mini" style="background:#6a55d8">3</span>furniture</div><div class="met"><span class="mini" style="background:#b36d0c">2</span>meter: 256 MB</div><div class="door"></div></div>
+   </div>
+   <div class="street"></div>
+   <div class="streetl"><span class="mini" style="background:#14907a">4</span>shared corridor to the street (the host's network)</div>
+   <div class="office"><span class="badge">6</span>Building manager's office: builds flats, moves tenants in, cleans up</div>
+  </div>
+  <div class="ground"></div><div class="groundl">Foundation: the server</div>
+ </div>
+ <div class="col">
+  <div class="card c-green"><div class="badge">4</div><div><div class="t">Front door & phone line</div><div class="d">Each flat has its own door number (IP address) and a line to the corridor, so flats can call each other and the outside world.</div><div class="tech">veth · bridge · NAT · Lab 04</div></div></div>
+  <div class="card c-rose"><div class="badge">5</div><div><div class="t">Building rules</div><div class="d">Even the flat's "owner" (root) can't knock down walls, rewire the building or enter other flats.</div><div class="tech">capabilities · seccomp · SELinux · Lab 06</div></div></div>
+  <div class="card c-slate"><div class="badge">6</div><div><div class="t">Building manager</div><div class="d">Builds the walls, fits the meter, brings the furniture, connects the line, then lets the tenant in.</div><div class="tech">runtime: CRI-O · runc · Lab 05</div></div></div>
+ </div>
+</div>
+<div class="foot"><b>The big idea:</b> a container is a tenant (one program) living in a flat that the kernel builds for it. Take away the walls, meter, furniture, line and rules, and it's just an ordinary program.</div>
+</body></html>

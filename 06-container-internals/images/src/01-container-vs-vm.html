@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px}
+.side{border:2px solid var(--c);background:var(--bg);border-radius:20px;padding:26px}
+.side h2{font-size:32px;color:#0f1b2d}
+.side .lead{font-size:22px;color:#26344a;margin-top:6px}
+.stack{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:10px}
+.box{flex:1;border-radius:12px;padding:12px 10px;text-align:center;font-size:20px;font-weight:600;border:2px solid}
+.app{background:#fff;border-color:#9aa7bd;color:#0f1b2d}
+.os{background:#fde8d4;border-color:#d27a2c;color:#6b3608}
+.os small,.shared small{display:block;font-weight:500;font-size:16px;margin-top:2px}
+.layer{border-radius:12px;padding:14px;text-align:center;font-size:21px;font-weight:600;border:2px solid #9aa7bd;background:#fff;color:#0f1b2d}
+.shared{background:#d9f3ea;border-color:#0f7a63;color:#064d3e;border-radius:12px;padding:14px;text-align:center;font-size:22px;font-weight:700;border:2.5px solid}
+.hw{background:#e4e8ef;border-color:#5e6b80;color:#26344a}
+.facts{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.fact{background:#fff;border-radius:12px;padding:12px;text-align:center;border:1.5px solid #d5dbe5}
+.fact .v{font-size:26px;font-weight:700;color:var(--c)}
+.fact .k{font-size:17px;color:#4a5568;margin-top:2px}
+.ana{margin-top:20px;font-size:22px;color:#0f1b2d;line-height:1.45}
+.ana b{color:var(--c)}
+</style></head><body>
+<h1>Container vs virtual machine: <span>the one difference that matters</span></h1>
+<div class="sub">A virtual machine carries a whole operating system, kernel included. A container is just your app and its files, borrowing the host's kernel.</div>
+<div class="cols">
+ <div class="side c-amber">
+  <h2>Virtual machines</h2><div class="lead">Each one has its <b>own kernel</b></div>
+  <div class="stack">
+   <div class="row"><div class="box app">App A</div><div class="box app">App B</div><div class="box app">App C</div></div>
+   <div class="row"><div class="box os">Guest OS<small>own kernel</small></div><div class="box os">Guest OS<small>own kernel</small></div><div class="box os">Guest OS<small>own kernel</small></div></div>
+   <div class="layer">Hypervisor (VMware, KVM)</div>
+   <div class="layer hw">Server hardware</div>
+  </div>
+  <div class="facts"><div class="fact"><div class="v">Minutes</div><div class="k">to start</div></div><div class="fact"><div class="v">GBs</div><div class="k">each</div></div><div class="fact"><div class="v">Very strong</div><div class="k">separation</div></div></div>
+  <div class="ana">Like <b>separate houses</b>: each has its own foundation, walls, water and electricity.</div>
+ </div>
+ <div class="side c-green">
+  <h2>Containers</h2><div class="lead">All <b>share one kernel</b></div>
+  <div class="stack">
+   <div class="row"><div class="box app">App A<br><small style="font-weight:500;font-size:16px">+ its files</small></div><div class="box app">App B<br><small style="font-weight:500;font-size:16px">+ its files</small></div><div class="box app">App C<br><small style="font-weight:500;font-size:16px">+ its files</small></div></div>
+   <div class="layer">Container runtime (CRI-O, containerd, Podman)</div>
+   <div class="shared">One shared Linux kernel<small>the host's own</small></div>
+   <div class="layer hw">Server hardware (or a VM)</div>
+  </div>
+  <div class="facts"><div class="fact"><div class="v">Seconds</div><div class="k">to start</div></div><div class="fact"><div class="v">MBs</div><div class="k">each</div></div><div class="fact"><div class="v">Good</div><div class="k">needs security locks</div></div></div>
+  <div class="ana">Like <b>flats in one building</b>: private inside, but sharing one foundation and one set of pipes.</div>
+ </div>
+</div>
+<div class="foot"><b>Why it matters:</b> because containers share the kernel, the kernel itself must keep them apart. The next picture shows how.</div>
+</body></html>
