@@ -2,6 +2,8 @@
 
 **Hands-on Kubernetes engineering: build, break, troubleshoot and document real clusters, workloads, networking, storage and security. From foundations to production-grade operations.**
 
+> 🧭 **Where this fits:** layers **1–3** (Linux kernel → containers → Kubernetes) of my [platform skill stack, from Linux internals to AI infrastructure](https://github.com/NookireddiDileep/NookireddiDileep#the-roadmap-behind-every-repo).
+
 Every lab is done on a cluster I built and run myself, with manifests, validation screenshots and written observations. Failures are part of the lab: each troubleshooting scenario is reproduced, diagnosed and fixed.
 
 | | |
