@@ -6,7 +6,7 @@ This module takes containers apart one piece at a time, builds each piece by han
 
 | | |
 |---|---|
-| **Status** | 🟡 In progress · labs 01–05 ✅ · lab 06 next |
+| **Status** | ✅ Complete · all 6 labs done |
 | **You need** | A Linux machine where you can be root (see [Lab environment](#lab-environment)) |
 | **Level** | Beginner → expert: from "what is a container?" to "I can explain and fix every layer under a Kubernetes pod" |
 
@@ -64,7 +64,7 @@ Each lab answers one question, in this order. Each one builds on the one before.
 | 03 | [The container's files](labs/lab-03-overlayfs-container-files/README.md) | Where does a file I create inside a container actually live on the server, and where does it go when the container is deleted? | `mount -t overlay`, `ls -l` | ✅ |
 | 04 | [Container networking from scratch](labs/lab-04-container-networking/README.md) | How does a container get its own IP address, and why can't two containers talk? | `ip netns`, `ip link`, `bridge`, `iptables` | ✅ |
 | 05 | [Who does what: the runtimes](labs/lab-05-runtime-chain/README.md) | What exactly do Podman, conmon, runc, CRI-O and Kubernetes each do? | `docker`, `ps -ef --forest`, `lsns`, `nsenter` | ✅ |
-| 06 | Container security | Why can't "root" inside a container do everything root on the host can? | `capsh`, `ps -Z`, `ls -Z` | ⏳ |
+| 06 | [Container security](labs/lab-06-container-security/README.md) | Why can't "root" inside a container do everything root on the host can? | `capsh`, `docker --cap-add/--privileged`, `unshare --user` | ✅ |
 
 **A lab counts as done when I can:**
 1. Draw its part of the apartment picture from memory
