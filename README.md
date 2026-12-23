@@ -35,7 +35,7 @@ Going on to OpenShift? Its companion deep dive is [OpenShift architecture](https
 | 00 | [Environment setup](00-environment-setup/README.md) | GCP VM, Linux preparation, Git/SSH, K3s installation, tear-down; written as a rebuild guide | ✅ VM retired |
 | 01 | [Kubernetes foundation](01-kubernetes-foundation/README.md) | 13 hands-on labs + 9 production troubleshooting scenarios | ✅ |
 | 02 | [Incident drills](02-incident-drills/README.md) | Timed live-outage drills on multi-node clusters, with my own RCAs | 🟡 Method and template ready, no drills logged yet |
-| 03 | Helm package management | Charts, values, templating, releases and rollbacks | ⏳ Planned |
+| 03 | Helm package management | Charts, values, templating, releases and rollbacks. Concepts and a 23-step hands-on lab (Helm 4) are in [CE-010 – Helm charts and OpenShift templates](https://github.com/NookireddiDileep/openshift-lab-records/blob/main/core-engineering/CE-010-helm-from-scratch.md), not repeated here. This module will add the upstream, CKA-style part: installing cluster components with Helm on a kubeadm/K3s cluster, K3s's built-in `HelmChart` controller, the same chart under Pod Security Admission instead of SCCs, and Helm with Kustomize | 🟡 Concepts and lab done (CE-010); upstream labs planned with module 04 |
 | 04 | Cluster internals & CKA track | kubeadm multi-node cluster, control plane, etcd backup/restore, upgrades | ⏳ Planned |
 | 05 | Networking deep dive | CNI, Services/kube-proxy, DNS, NetworkPolicies, Ingress/Gateway API | ⏳ Planned |
 | 06 | [Container internals](06-container-internals/README.md) | What a container is on Linux: namespaces, cgroups v2 and OOM, overlayfs, veth/bridge networking, runtimes (runc, conmon, CRI-O), capabilities/seccomp/SELinux, ports, logs, volumes and signals; built by hand, then broken | ✅ Complete: 7 labs + beginner picture path (foundation track, readable before module 01) |
@@ -62,7 +62,7 @@ How the work in this repo lines up with the CNCF Kubernetes certifications. For 
 | KCNA | Multiple choice | Cloud-native and Kubernetes concepts | [Kubernetes architecture](01-kubernetes-foundation/ARCHITECTURE.md), Module 01 labs 01–12 |
 | KCSA | Multiple choice | Kubernetes and cloud-native security concepts | Lab 10 (RBAC), lab 11 (namespaces, quotas), NetworkPolicy in lab 13 |
 | CKAD | Hands-on | Building and running apps on Kubernetes | Module 01 labs 01–09: Deployments, Services, ConfigMaps, Secrets, storage, StatefulSets, resources, probes, Jobs |
-| **CKA** | Hands-on | Cluster administration and troubleshooting | Module 01 (RBAC, namespaces, storage, ingress, **lab 13 troubleshooting**) + Module 04 (kubeadm, etcd backup/restore, upgrades, planned) + Module 05 (networking, planned) |
+| **CKA** | Hands-on | Cluster administration and troubleshooting | Module 01 (RBAC, namespaces, storage, ingress, **lab 13 troubleshooting**) + Module 03 (Helm and Kustomize to install cluster components, in the curriculum since 2025; concepts in CE-010, upstream labs planned) + Module 04 (kubeadm, etcd backup/restore, upgrades, planned) + Module 05 (networking, planned) |
 | CKS | Hands-on, requires a current CKA | Kubernetes security | Lab 10 RBAC, NetworkPolicy in lab 13; a security module is planned |
 
 Holding all five at the same time earns CNCF's **Kubestronaut** title.
