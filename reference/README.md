@@ -50,5 +50,6 @@ Concept notes in my own words on **upstream Kubernetes**, written to go from pla
 | R11 | Multi-tenancy and cluster design: namespaces vs virtual clusters vs clusters, policy, multi-cluster | L4 | Architect | ⏳ Planned |
 | R12 | Scale and performance: etcd sizing, API Priority and Fairness, large-cluster limits | L4 | Architect | ⏳ Planned |
 | R13 | [Container images and OCI, from scratch](R13-container-images-and-oci.md): image format, digests, layers and whiteouts, registry API, pull flow, pull failures, supply chain | L1 → L4 | KCNA, CKAD, CKA, CKS | ✅ Written |
+| R14 | [Kubernetes ecosystem map](R14-kubernetes-ecosystem-map.md): which CNCF tool solves which problem, OpenShift equivalents, learning order | L1 → L3 | KCNA, CKA | ✅ Written |
 
 Order of writing follows the modules: R01 with module 05 (networking), R03 and R08 with module 04 (cluster internals / CKA), the rest as the labs reach them.
